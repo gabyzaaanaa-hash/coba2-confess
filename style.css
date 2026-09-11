@@ -1,0 +1,918 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #f8fafc;
+    color: #101828;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    height: 82px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    background: rgba(248, 250, 252, 0.85);
+    backdrop-filter: blur(15px);
+
+    z-index: 1000;
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-family: "Poppins", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #2563eb;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 34px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #667085;
+
+    position: relative;
+
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #2563eb;
+}
+
+.navbar nav a.active::after {
+    content: "";
+
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    bottom: -9px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.nav-button {
+    padding: 12px 20px;
+
+    border-radius: 50px;
+
+    background: #101828;
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    padding: 150px 7% 80px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 70px;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(37, 99, 235, 0.08),
+            transparent 35%
+        );
+}
+
+.hero-content {
+    animation: slideLeft 0.8s ease;
+}
+
+.small-title,
+.section-label,
+.teacher-small {
+    color: #2563eb;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-family: "Poppins", sans-serif;
+
+    font-size: clamp(55px, 7vw, 100px);
+
+    line-height: 0.98;
+
+    letter-spacing: -5px;
+
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #2563eb;
+}
+
+.hero-description {
+    max-width: 500px;
+
+    color: #667085;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+
+    margin-top: 35px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 15px 22px;
+
+    border-radius: 50px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-button span {
+    margin-left: 10px;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.25);
+}
+
+.secondary-button {
+    border: 1px solid #d0d5dd;
+    background: white;
+}
+
+.secondary-button:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+
+/* HERO IMAGE */
+
+.hero-image {
+    position: relative;
+
+    height: 580px;
+
+    animation: slideRight 0.8s ease;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 25px;
+
+    position: relative;
+    z-index: 2;
+
+    box-shadow: 0 30px 70px rgba(16, 24, 40, 0.15);
+}
+
+.image-decoration {
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    background: #2563eb;
+
+    border-radius: 30px;
+
+    right: -25px;
+    top: -25px;
+
+    z-index: 1;
+}
+
+.hero-card {
+    position: absolute;
+
+    bottom: 25px;
+    left: -25px;
+
+    background: white;
+
+    padding: 20px 25px;
+
+    border-radius: 15px;
+
+    z-index: 3;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-card strong {
+    font-family: "Poppins";
+    font-size: 20px;
+}
+
+.hero-card span {
+    color: #667085;
+    font-size: 12px;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+.section {
+    padding: 120px 7%;
+}
+
+.about {
+    background: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 100px;
+
+    margin-top: 35px;
+}
+
+.about h2,
+.section-heading h2,
+.contact h2 {
+    font-family: "Poppins";
+
+    font-size: clamp(40px, 5vw, 70px);
+
+    line-height: 1;
+
+    letter-spacing: -3px;
+}
+
+.about h2 span,
+.section-heading h2 span,
+.contact h2 span {
+    color: #2563eb;
+}
+
+.about-text {
+    max-width: 600px;
+}
+
+.about-text p {
+    color: #667085;
+
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+.stats {
+    margin-top: 70px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    border-top: 1px solid #eaecf0;
+}
+
+.stat-card {
+    padding: 30px;
+
+    border-right: 1px solid #eaecf0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.stat-card:first-child {
+    padding-left: 0;
+}
+
+.stat-card strong {
+    font-family: "Poppins";
+    font-size: 35px;
+}
+
+.stat-card span {
+    color: #667085;
+    font-size: 13px;
+}
+
+
+/* =========================
+   TEACHER
+========================= */
+
+.teacher {
+    background: #f8fafc;
+}
+
+.teacher-container {
+    margin-top: 45px;
+
+    display: grid;
+
+    grid-template-columns: 400px 1fr;
+
+    max-width: 1000px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    background: white;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(16, 24, 40, 0.08);
+}
+
+.teacher-image {
+    height: 520px;
+}
+
+.teacher-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.teacher-info {
+    padding: 60px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.teacher-info h2 {
+    font-family: "Poppins";
+
+    font-size: 42px;
+
+    line-height: 1.1;
+
+    margin: 15px 0;
+}
+
+.line {
+    width: 60px;
+    height: 4px;
+
+    background: #2563eb;
+
+    margin: 10px 0 25px;
+
+    border-radius: 10px;
+}
+
+.teacher-info > p:not(.teacher-small) {
+    color: #667085;
+
+    line-height: 1.8;
+}
+
+.quote {
+    margin-top: 30px;
+
+    padding: 20px;
+
+    border-left: 3px solid #2563eb;
+
+    background: #f8fafc;
+
+    color: #475467;
+
+    font-style: italic;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   MEMBERS
+========================= */
+
+.members {
+    background: white;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+.section-heading > p {
+    max-width: 350px;
+
+    color: #667085;
+
+    line-height: 1.7;
+}
+
+.section-heading h2 {
+    margin-top: 15px;
+}
+
+.member-placeholder {
+    margin-top: 55px;
+
+    min-height: 280px;
+
+    border: 2px dashed #d0d5dd;
+
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.member-icon {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 30px;
+}
+
+.member-placeholder h3 {
+    margin-top: 15px;
+
+    font-family: "Poppins";
+}
+
+.member-placeholder p {
+    color: #667085;
+
+    margin-top: 7px;
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery {
+    background: #101828;
+    color: white;
+}
+
+.gallery .section-label {
+    color: #60a5fa;
+}
+
+.gallery .section-heading > p {
+    color: #98a2b3;
+}
+
+.gallery-grid {
+    margin-top: 55px;
+
+    display: grid;
+
+    grid-template-columns: 1.4fr 1fr;
+
+    grid-template-rows: 300px 300px;
+
+    gap: 18px;
+}
+
+.gallery-item {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+}
+
+.gallery-item.large {
+    grid-row: span 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.6s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+.gallery-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: end;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.75)
+    );
+
+    opacity: 0;
+
+    transition: 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay span {
+    color: #93c5fd;
+    font-size: 12px;
+}
+
+.gallery-overlay h3 {
+    font-family: "Poppins";
+    font-size: 22px;
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    background: white;
+}
+
+.contact-box {
+    padding: 70px;
+
+    border-radius: 30px;
+
+    background: #eff6ff;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 50px;
+}
+
+.contact h2 {
+    margin: 15px 0;
+
+    max-width: 700px;
+}
+
+.contact-box > div:first-child > p:last-child {
+    color: #667085;
+    line-height: 1.7;
+}
+
+.social {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 180px;
+}
+
+.social-button {
+    padding: 16px 20px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.social-button:hover {
+    background: #2563eb;
+    color: white;
+
+    transform: translateX(5px);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 55px 7% 30px;
+
+    background: #101828;
+
+    color: white;
+
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: "Poppins";
+
+    font-size: 30px;
+
+    font-weight: 800;
+}
+
+footer p {
+    margin-top: 8px;
+
+    color: #98a2b3;
+}
+
+.footer-line {
+    height: 1px;
+
+    background: #344054;
+
+    margin: 30px 0;
+}
+
+footer small {
+    color: #667085;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes slideLeft {
+
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes slideRight {
+
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .navbar nav {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+
+        padding-top: 130px;
+    }
+
+    .hero-image {
+        height: 450px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card:nth-child(2) {
+        border-right: none;
+    }
+
+    .teacher-container {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-image {
+        height: 450px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 400px 300px 300px;
+    }
+
+    .gallery-item.large {
+        grid-row: span 1;
+    }
+
+    .contact-box {
+        flex-direction: column;
+        align-items: start;
+
+        padding: 45px 30px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+
+    .hero-image {
+        height: 390px;
+    }
+
+    .image-decoration {
+        width: 100px;
+        height: 100px;
+    }
+
+    .section {
+        padding: 80px 5%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-card {
+        padding: 20px 10px;
+    }
+
+    .teacher-info {
+        padding: 35px 25px;
+    }
+
+    .teacher-info h2 {
+        font-size: 30px;
+    }
+
+    .gallery-grid {
+        grid-template-rows: 300px 250px 250px;
+    }
+
+}
